@@ -35,7 +35,12 @@ export default async function Root({ children }: { children: React.ReactNode }) 
           </nav>
         </div></header>
         <I18nProvider lang={lang}>{children}</I18nProvider>
-        <footer><Link href="/terms">{t("terms")}</Link> · <Link href="/privacy">{t("privacy")}</Link> · <Link href="/credits">{_("Photo credits")}</Link></footer>
+        <footer>
+          <Link href="/terms">{t("terms")}</Link> · <Link href="/privacy">{t("privacy")}</Link> · <Link href="/credits">{_("Photo credits")}</Link>
+          <div style={{ marginTop: 10 }}>
+            <a href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer">{_("Instagram")}</a> · <a href="mailto:relish976@gmail.com">relish976@gmail.com</a>
+          </div>
+        </footer>
       </body></html>
   );
 }
