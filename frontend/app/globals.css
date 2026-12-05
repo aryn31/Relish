@@ -30,8 +30,15 @@ header.top nav{display:flex;gap:2px;align-items:center;margin-left:auto;font-siz
 header.top nav a:not(.btn){display:inline-flex;align-items:center;gap:6px;color:#33463b;text-decoration:none;padding:9px 14px;border-radius:99px;transition:background .15s}
 header.top nav a:not(.btn):hover{background:rgba(15,81,50,.08)}
 header.top nav .btn{margin-left:6px}
-footer{margin-top:80px;padding:40px 24px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer{margin-top:80px;padding:36px 24px 28px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--forest)}
+footer .fin{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+footer .flogo{display:flex;align-items:center;gap:8px;font-family:var(--display),serif;font-weight:700;font-size:1.1rem;color:var(--forest)}
+footer .flinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+footer .fsocial{display:flex;gap:10px}
+footer .ficon{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--soft);color:var(--forest);transition:background .15s,color .15s,transform .15s}
+footer .ficon:hover{background:var(--forest);color:#fff;transform:translateY(-2px)}
+footer .fcopy{max-width:1180px;margin:24px auto 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:.82rem}
 
 /* ---- buttons / inputs ---- */
 .btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border:1px solid transparent;background:var(--forest);color:#fff;border-radius:99px;font:inherit;font-weight:650;font-size:.93rem;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}

@@ -16,6 +16,13 @@ const deva = Noto_Sans_Devanagari({ subsets: ["devanagari", "latin"], variable: 
 export const metadata: Metadata = { title: "Relish", description: "Discover restaurants, browse menus and order." };
 export const dynamic = "force-dynamic";
 
+/** Lucide dropped brand glyphs; this is Feather's instagram.svg (same MIT-licensed lineage lucide forked from), kept local since it's a one-off. */
+function InstagramGlyph() {
+  return <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>;
+}
+
 export default async function Root({ children }: { children: React.ReactNode }) {
   const u = await getUser(); const { t, _, lang } = await tr();
   const home = u?.role === "super_admin" ? "/super" : u?.role === "restaurant_admin" ? "/admin" : null;
@@ -36,10 +43,17 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         </div></header>
         <I18nProvider lang={lang}>{children}</I18nProvider>
         <footer>
-          <Link href="/terms">{t("terms")}</Link> · <Link href="/privacy">{t("privacy")}</Link> · <Link href="/credits">{_("Photo credits")}</Link>
-          <div style={{ marginTop: 10 }}>
-            <a href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer">{_("Instagram")}</a> · <a href="mailto:relish976@gmail.com">relish976@gmail.com</a>
+          <div className="fin">
+            <Link href="/" className="flogo"><Logo size={22} />{t("site")}</Link>
+            <nav className="flinks">
+              <Link href="/terms">{t("terms")}</Link><Link href="/privacy">{t("privacy")}</Link><Link href="/credits">{_("Photo credits")}</Link>
+            </nav>
+            <div className="fsocial">
+              <a className="ficon" href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer" aria-label={_("Instagram")}><InstagramGlyph /></a>
+              <a className="ficon" href="mailto:relish976@gmail.com" aria-label={_("Email")}><Icon name="mail" size={17} /></a>
+            </div>
           </div>
+          <div className="fcopy">{_("© {year} Relish · Made with love for restaurants and the people who eat at them.", { year: new Date().getFullYear() })}</div>
         </footer>
       </body></html>
   );

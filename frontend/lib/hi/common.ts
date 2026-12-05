@@ -13,4 +13,5 @@ export const D: Record<string, string> = {
   "We review your request and approve it": "हम आपके अनुरोध की समीक्षा करके उसे स्वीकृत करते हैं", "Account created. Your request has been sent to the platform team.": "खाता बन गया। आपका अनुरोध प्लेटफ़ॉर्म टीम को भेज दिया गया है।", "finish the checklist on the right. Your restaurant goes live as soon as every step is done.": "दाईं ओर की चेकलिस्ट पूरी करें। हर चरण पूरा होते ही आपका रेस्टोरेंट लाइव हो जाएगा।", "Setup fees are switched off.": "सेटअप शुल्क फ़िलहाल बंद है।",
   "Returned for corrections": "सुधार के लिए लौटाया", "Rejected": "अस्वीकृत", "Email not verified yet": "ईमेल अभी सत्यापित नहीं", "Draft, not submitted yet": "ड्राफ़्ट, अभी जमा नहीं किया",
   "Has pending and past orders": "लंबित और पुराने ऑर्डर हैं", "No orders yet": "अभी कोई ऑर्डर नहीं",
+  "© {year} Relish · Made with love for restaurants and the people who eat at them.": "© {year} Relish · रेस्टोरेंट और उनके ग्राहकों के लिए प्यार से बनाया गया।",
 };
