@@ -108,8 +108,6 @@ export const D: Record<string, string> = {
   // Static pages
   "Terms of Service": "सेवा की शर्तें",
   "Privacy Policy": "गोपनीयता नीति",
-  "Content to be supplied by the business (PRD §17.3). Restaurants verify payments themselves; the platform does not hold or guarantee funds.": "सामग्री व्यवसाय द्वारा दी जाएगी (PRD §17.3)। रेस्टोरेंट भुगतान की पुष्टि खुद करते हैं; प्लेटफ़ॉर्म पैसे अपने पास नहीं रखता और उनकी गारंटी नहीं देता।",
-  "Content to be supplied by the business (PRD §17.3). The super admin may view an individual order only for support and dispute purposes.": "सामग्री व्यवसाय द्वारा दी जाएगी (PRD §17.3)। सुपर एडमिन किसी ऑर्डर को केवल सहायता और विवाद सुलझाने के लिए देख सकता है।",
   "Demo menu photos are from Wikimedia Commons under open licences.": "डेमो मेन्यू की फ़ोटो Wikimedia Commons से खुले लाइसेंस के तहत ली गई हैं।",
   "No credits.": "कोई क्रेडिट नहीं।",
   "by": "द्वारा",
