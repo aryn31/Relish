@@ -22,6 +22,14 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
     if (ex) ex.qty = Math.min(ex.qty + 1, 50); else c.lines.push({ itemId: item.id, portionId: p.id, name: item.name, portion: p.label, price: p.price, qty: 1 });
     c.updated = Date.now(); writeCart(c); setCart({ ...c });
   }
+  function dec(item: MenuData["cats"][0]["items"][0]) {
+    const pid = pick[item.id] ?? item.portions.find((p) => p.available)?.id;
+    if (!cart || cart.restaurantId !== restaurantId) return;
+    const ex = cart.lines.find((l) => l.portionId === pid); if (!ex) return;
+    const lines = ex.qty <= 1 ? cart.lines.filter((l) => l.portionId !== pid) : cart.lines.map((l) => l.portionId === pid ? { ...l, qty: l.qty - 1 } : l);
+    if (!lines.length) { writeCart(null); setCart(null); return; }
+    const c = { ...cart, lines, updated: Date.now() }; writeCart(c); setCart(c);
+  }
   const mine = cart && cart.restaurantId === restaurantId ? cart : null;
   const count = mine ? cartCount(mine) : 0, total = mine ? mine.lines.reduce((s, l) => s + l.price * l.qty, 0) : 0;
 
@@ -35,6 +43,7 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
           {c.items.map((i) => {
             const sel = i.portions.find((p) => p.id === (pick[i.id] ?? i.portions.find((x) => x.available)?.id)); const ok = i.available && i.portions.some((p) => p.available);
             const multi = i.portions.length > 1 || !!i.portions[0]?.label;
+            const curQty = mine?.lines.find((l) => l.portionId === sel?.id)?.qty ?? 0;
             return (
               <div className="mcard" key={i.id} style={ok ? undefined : { opacity: .6 }}>
                 <div className="ph">{i.image && <img src={`/api/img/${i.image}`} alt={i.name} loading="lazy" />}
@@ -52,7 +61,13 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
                     {i.portions.map((p) => <option key={p.id} value={p.id} disabled={!p.available}>{p.label} — {inr(p.price)}{p.available ? "" : ` (${labels.unavailable})`}</option>)}</select>}
                   <div className="foot">
                     <span className="price">{inr((sel ?? i.portions[0]).price)}</span>
-                    {ok ? <button className="addbtn" aria-label={`${labels.add_to_cart} ${i.name}`} disabled={disabled || !sel?.available} onClick={() => add(i)}>+</button> : <span className="badge cancelled">{labels.unavailable}</span>}
+                    {!ok ? <span className="badge cancelled">{labels.unavailable}</span> :
+                     curQty > 0 ? <div className="qty">
+                       <button aria-label={_("Decrease")} disabled={disabled} onClick={() => dec(i)}>−</button>
+                       <b>{curQty}</b>
+                       <button aria-label={_("Increase")} disabled={disabled || curQty >= 50} onClick={() => add(i)}>+</button>
+                     </div> :
+                     <button className="addbtn" aria-label={`${labels.add_to_cart} ${i.name}`} disabled={disabled || !sel?.available} onClick={() => add(i)}>+</button>}
                   </div>
                 </div>
               </div>);
