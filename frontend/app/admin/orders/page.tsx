@@ -6,6 +6,7 @@ import PageHead from "@/components/PageHead";
 import Flash from "@/components/Flash";
 import Confirm from "@/components/Confirm";
 import AutoRefresh from "@/components/AutoRefresh";
+import Select from "@/components/Select";
 import { redirect } from "next/navigation";
 import { tr } from "@/lib/i18n";
 
@@ -30,8 +31,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <div><PageHead title="Orders" sub="Live orders refresh automatically." /><Flash sp={sp} /><AutoRefresh seconds={25} count={pendingCount} sound />
       {r.state === "inactive" && <div className="msg">{_("Restaurant is inactive. You can complete orders and answer cancellation requests, but payments cannot be confirmed.")}</div>}
       <form className="row" action="/admin/orders">
-        <select name="status" defaultValue={status} aria-label={_("Order status")}><option value="">{_("All statuses")}</option><option value="pending">{_("Pending")}</option><option value="completed">{_("Completed")}</option><option value="cancelled">{_("Cancelled")}</option></select>
-        <select name="pay" defaultValue={pay} aria-label={_("Payment")}><option value="">{_("Any payment")}</option><option value="pending">{_("Payment pending")}</option><option value="paid">{_("Paid")}</option></select>
+        <Select name="status" defaultValue={status} aria-label={_("Order status")} style={{ width: "auto" }} options={[
+          { value: "", label: _("All statuses") }, { value: "pending", label: _("Pending") }, { value: "completed", label: _("Completed") }, { value: "cancelled", label: _("Cancelled") },
+        ]} />
+        <Select name="pay" defaultValue={pay} aria-label={_("Payment")} style={{ width: "auto" }} options={[
+          { value: "", label: _("Any payment") }, { value: "pending", label: _("Payment pending") }, { value: "paid", label: _("Paid") },
+        ]} />
         <input type="date" name="date" defaultValue={date} aria-label={_("Date")} style={{ width: "auto" }} />
         <button>{_("Filter")}</button><Link href="/admin/orders?status=&pay=&date=">{_("Show all")}</Link>
       </form>
@@ -56,7 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               {o.status === "pending" && (
                 <div className="row" style={{ marginTop: 8 }}>
                   <form action={setPrep} className="row"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={self} /><input name="minutes" type="number" min={0} max={600} placeholder={_("Minutes")} defaultValue={o.prep_minutes ?? ""} style={{ width: 90 }} aria-label={_("Preparation minutes")} /><button className="alt">{_("Set time")}</button></form>
-                  <form action={reassignTable} className="row"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={self} /><select name="table_id" style={{ width: "auto" }} aria-label={_("Table")}>{tables.map((t) => <option key={t.id} value={t.id}>{_("Table {name}", { name: t.name })}</option>)}</select><button className="alt">{_("Move")}</button></form>
+                  <form action={reassignTable} className="row"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={self} /><Select name="table_id" style={{ width: "auto" }} aria-label={_("Table")} options={tables.map((t) => ({ value: String(t.id), label: _("Table {name}", { name: t.name }) }))} /><button className="alt">{_("Move")}</button></form>
                   <form action={completeOrder}><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={self} /><Confirm message={_("Mark this order as completed (food served)?")}>{_("Complete")}</Confirm></form>
                 </div>)}
               {o.payment_status === "pending" && o.status !== "cancelled" && r.state === "active" && (

@@ -56,6 +56,26 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 input,select,textarea{font:inherit;padding:12px 16px;border:1.5px solid #e3e7df;border-radius:var(--r-sm);width:100%;background:#fff;transition:border-color .15s,box-shadow .15s}
 input:hover,select:hover,textarea:hover{border-color:#c9d3c8}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+
+/* ---- custom dropdown (replaces native <select> everywhere) ---- */
+.csel{position:relative;display:inline-block;width:100%;vertical-align:middle}
+.csel .cselbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font:inherit;font-weight:500;color:var(--fg);text-align:left;
+  background:#fff;border:1.5px solid #e3e7df;border-radius:var(--r-sm);padding:12px 14px;
+  box-shadow:none;transition:border-color .15s,box-shadow .15s,background .15s;transform:none}
+.csel .cselbtn:hover{background:#fff;border-color:#c9d3c8;box-shadow:none;transform:none}
+.csel .cselbtn[aria-expanded=true]{border-color:var(--accent2);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.csel .cselbtn:disabled{opacity:.5;cursor:not-allowed}
+.csel .cselv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csel .cselv.ph{color:var(--muted);font-weight:400}
+.csel .cselcv{flex:0 0 auto;color:var(--muted);transition:transform .15s}
+.csel .cselbtn[aria-expanded=true] .cselcv{transform:rotate(180deg)}
+.csellist{z-index:1000;width:max-content;max-width:min(320px,90vw);max-height:280px;overflow:auto;
+  margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--shadow-lg)}
+.csellist li{padding:9px 12px;border-radius:10px;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.csellist li.hi{background:var(--soft)}
+.csellist li.on{font-weight:700;color:var(--forest)}
+.csellist li.dis{color:var(--muted);cursor:not-allowed;opacity:.55}
 input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--forest)}
 input[type=file]{padding:9px}
 label{display:block;margin:14px 0 6px;font-weight:650;font-size:.86rem;color:#2d4036}

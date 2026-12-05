@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { MenuData } from "@/lib/types";
 import { useT } from "@/components/I18n";
 import { readCart, writeCart, cartCount, type Cart } from "@/lib/cart";
+import Select from "@/components/Select";
 
 const inr = (p: number) => { const [i, d] = (p / 100).toFixed(2).split("."); const l = i.slice(-3), r = i.slice(0, -3); return "₹" + (r ? r.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + l + "." + d; };
 
@@ -57,8 +58,8 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
                     {i.spice_level != null && i.allergens && " · "}
                     {i.allergens && <span>{_("Contains")}: {i.allergens}</span>}
                   </p>}
-                  {multi && <select aria-label={_("Portion")} value={sel?.id} onChange={(e) => setPick({ ...pick, [i.id]: Number(e.target.value) })}>
-                    {i.portions.map((p) => <option key={p.id} value={p.id} disabled={!p.available}>{p.label} — {inr(p.price)}{p.available ? "" : ` (${labels.unavailable})`}</option>)}</select>}
+                  {multi && <Select aria-label={_("Portion")} value={sel ? String(sel.id) : undefined} onChange={(v) => setPick({ ...pick, [i.id]: Number(v) })}
+                    options={i.portions.map((p) => ({ value: String(p.id), label: `${p.label} — ${inr(p.price)}${p.available ? "" : ` (${labels.unavailable})`}`, disabled: !p.available }))} />}
                   <div className="foot">
                     <span className="price">{inr((sel ?? i.portions[0]).price)}</span>
                     {!ok ? <span className="badge cancelled">{labels.unavailable}</span> :

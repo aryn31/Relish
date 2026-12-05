@@ -4,6 +4,7 @@ import { supportRevertPayment } from "@/app/actions/super";
 import PageHead from "@/components/PageHead";
 import Flash from "@/components/Flash";
 import Confirm from "@/components/Confirm";
+import Select from "@/components/Select";
 import { tr } from "@/lib/i18n";
 type Order = { id: number; number: number; cname: string; table_name: string; status: string; payment_status: string; payment_method: string; created_at: string; total_paise: number };
 type Line = { id: number; qty: number; item_name: string; portion_name: string; line_paise: number };
@@ -14,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
   const { restaurants: rs, order: o, lines } = await load<{ restaurants: { id: number; name: string }[]; order: Order | null; lines: Line[] }>(`/api/super/orders?${q}`, "/super/orders");
   return (
     <div><PageHead title="Order lookup" sub="For support and disputes only." /><Flash sp={sp} />
-      <form className="row card" action="/super/orders"><select name="r" defaultValue={sp.r} style={{ width: "auto" }} aria-label={_("Restaurant")}>{rs.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select><input name="n" type="number" placeholder={_("Order #")} defaultValue={sp.n} style={{ width: 120 }} aria-label={_("Order number")} /><button>{_("Find")}</button></form>
+      <form className="row card" action="/super/orders"><Select name="r" defaultValue={sp.r} style={{ width: "auto" }} aria-label={_("Restaurant")} options={rs.map((r) => ({ value: String(r.id), label: r.name }))} /><input name="n" type="number" placeholder={_("Order #")} defaultValue={sp.n} style={{ width: 120 }} aria-label={_("Order number")} /><button>{_("Find")}</button></form>
       {sp.n && !o && <p>{_("No such order.")}</p>}
       {o && <div className="card" style={{ marginTop: 12 }}><strong>#{o.number}</strong> · {o.cname} · {_("table")} {o.table_name} · {_(o.status)} · {_("payment")} {_(o.payment_status)} ({_(o.payment_method)}) · {fd(o.created_at)}
         <ul>{lines.map((l) => <li key={l.id}>{l.qty} × {l.item_name} {l.portion_name} — {inr(l.line_paise)}</li>)}</ul><strong>{inr(o.total_paise)}</strong>

@@ -4,6 +4,7 @@ import { addCategory, renameCategory, moveCategory, deleteCategory, saveItem, to
 import PageHead from "@/components/PageHead";
 import Flash from "@/components/Flash";
 import Confirm from "@/components/Confirm";
+import Select from "@/components/Select";
 import { tr } from "@/lib/i18n";
 
 type Item = { id: number; name: string; description: string; image: string | null; veg: number | null; allergens: string | null; spice_level: number | null; deal: string | null; available: number; category_id: number };
@@ -16,11 +17,14 @@ function ItemForm({ item, portions, cats, _ }: { item?: Item; portions: Portion[
     <form action={saveItem} className="stack">
       {item && <input type="hidden" name="id" value={item.id} />}
       <div className="row"><div className="grow"><label>{_("Name")}</label><input name="name" defaultValue={item?.name} required /></div>
-        <div className="grow"><label>{_("Category")}</label><select name="category_id" defaultValue={item?.category_id}>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div></div>
+        <div className="grow"><label>{_("Category")}</label><Select name="category_id" defaultValue={item ? String(item.category_id) : undefined} options={cats.map((c) => ({ value: String(c.id), label: c.name }))} /></div></div>
       <label>{_("Description (optional)")}</label><input name="description" defaultValue={item?.description} />
-      <div className="row"><div><label>{_("Veg / non-veg")}</label><select name="veg" defaultValue={item?.veg == null ? "" : String(item.veg)}><option value="">{_("Not set")}</option><option value="1">{_("Vegetarian")}</option><option value="0">{_("Non-vegetarian")}</option></select></div>
-        <div><label>{_("Spice level")}</label><select name="spice" defaultValue={item?.spice_level == null ? "" : String(item.spice_level)}>
-          <option value="">{_("Not set")}</option><option value="0">{_("Not spicy")}</option><option value="1">{_("Mild")}</option><option value="2">{_("Medium")}</option><option value="3">{_("Hot")}</option></select></div>
+      <div className="row"><div><label>{_("Veg / non-veg")}</label><Select name="veg" defaultValue={item?.veg == null ? "" : String(item.veg)} options={[
+          { value: "", label: _("Not set") }, { value: "1", label: _("Vegetarian") }, { value: "0", label: _("Non-vegetarian") },
+        ]} /></div>
+        <div><label>{_("Spice level")}</label><Select name="spice" defaultValue={item?.spice_level == null ? "" : String(item.spice_level)} options={[
+          { value: "", label: _("Not set") }, { value: "0", label: _("Not spicy") }, { value: "1", label: _("Mild") }, { value: "2", label: _("Medium") }, { value: "3", label: _("Hot") },
+        ]} /></div>
         <div className="grow"><label>{_("Image (JPEG, PNG or WebP, up to 5 MB)")}</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp" /></div></div>
       <div className="row"><div className="grow"><label>{_("Allergens (optional)")}</label><input name="allergens" placeholder={_("e.g. Nuts, dairy")} defaultValue={item?.allergens ?? ""} /></div>
         <div className="grow"><label>{_("Deal (optional)")}</label><input name="deal" placeholder={_("e.g. 20% off, Buy 1 Get 1")} defaultValue={item?.deal ?? ""} /></div></div>

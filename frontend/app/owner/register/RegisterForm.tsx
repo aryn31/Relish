@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useT } from "@/components/I18n";
 import { registerRestaurant } from "@/app/actions/owner";
+import Select from "@/components/Select";
 
 const TYPES = ["Vegetarian restaurant", "Cafe", "Fast food", "Family restaurant", "Bakery", "Other"];
 export default function RegisterForm({ verify = false }: { verify?: boolean }) {
@@ -28,7 +29,7 @@ export default function RegisterForm({ verify = false }: { verify?: boolean }) {
       <div hidden={step !== 1}>
         <div className="two"><div><label htmlFor="name">{_("Restaurant name")}</label><input id="name" name="name" value={d.name} onChange={set("name")} /></div>
         <div><label htmlFor="owner">{_("Owner's name")}</label><input id="owner" name="owner" value={d.owner} onChange={set("owner")} /></div></div>
-        <label htmlFor="type">{_("Restaurant type")}</label><select id="type" name="type" value={d.type} onChange={set("type")}>{TYPES.map((t) => <option key={t} value={t}>{_(t)}</option>)}</select>
+        <label htmlFor="type">{_("Restaurant type")}</label><Select id="type" name="type" value={d.type} onChange={(v) => setD({ ...d, type: v })} options={TYPES.map((t) => ({ value: t, label: _(t) }))} />
         <label htmlFor="address">{_("Address")}</label><input id="address" name="address" value={d.address} onChange={set("address")} />
         <label htmlFor="phone">{_("Contact number")}</label><input id="phone" name="phone" inputMode="tel" value={d.phone} onChange={set("phone")} />
         <div className="two"><div><label htmlFor="fssai">{_("FSSAI (optional)")}</label><input id="fssai" name="fssai" value={d.fssai} onChange={set("fssai")} /></div>
