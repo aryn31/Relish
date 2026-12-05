@@ -34,6 +34,7 @@ export async function saveItem(fd: FormData) {
   // Repeated fields (plabel/pprice/punavail) travel as one JSON field so their order is unambiguous.
   const data = {
     id: n(fd, "id") || 0, name: s(fd, "name"), category_id: n(fd, "category_id"), description: s(fd, "description"), veg: s(fd, "veg"),
+    spice: s(fd, "spice"), allergens: s(fd, "allergens"), deal: s(fd, "deal"),
     available: fd.get("available") ? 1 : 0,
     plabel: fd.getAll("plabel").map(String), pprice: fd.getAll("pprice").map(String), punavail: fd.getAll("punavail").map(String),
   };

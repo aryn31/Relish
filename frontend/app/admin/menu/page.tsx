@@ -6,7 +6,7 @@ import Flash from "@/components/Flash";
 import Confirm from "@/components/Confirm";
 import { tr } from "@/lib/i18n";
 
-type Item = { id: number; name: string; description: string; image: string | null; veg: number | null; available: number; category_id: number };
+type Item = { id: number; name: string; description: string; image: string | null; veg: number | null; allergens: string | null; spice_level: number | null; deal: string | null; available: number; category_id: number };
 type Portion = { id: number; label: string; price_paise: number; available: number };
 
 type TF = (s: string, vars?: Record<string, string | number>) => string;
@@ -19,7 +19,11 @@ function ItemForm({ item, portions, cats, _ }: { item?: Item; portions: Portion[
         <div className="grow"><label>{_("Category")}</label><select name="category_id" defaultValue={item?.category_id}>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div></div>
       <label>{_("Description (optional)")}</label><input name="description" defaultValue={item?.description} />
       <div className="row"><div><label>{_("Veg / non-veg")}</label><select name="veg" defaultValue={item?.veg == null ? "" : String(item.veg)}><option value="">{_("Not set")}</option><option value="1">{_("Vegetarian")}</option><option value="0">{_("Non-vegetarian")}</option></select></div>
+        <div><label>{_("Spice level")}</label><select name="spice" defaultValue={item?.spice_level == null ? "" : String(item.spice_level)}>
+          <option value="">{_("Not set")}</option><option value="0">{_("Not spicy")}</option><option value="1">{_("Mild")}</option><option value="2">{_("Medium")}</option><option value="3">{_("Hot")}</option></select></div>
         <div className="grow"><label>{_("Image (JPEG, PNG or WebP, up to 5 MB)")}</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp" /></div></div>
+      <div className="row"><div className="grow"><label>{_("Allergens (optional)")}</label><input name="allergens" placeholder={_("e.g. Nuts, dairy")} defaultValue={item?.allergens ?? ""} /></div>
+        <div className="grow"><label>{_("Deal (optional)")}</label><input name="deal" placeholder={_("e.g. 20% off, Buy 1 Get 1")} defaultValue={item?.deal ?? ""} /></div></div>
       <div><strong>{_("Prices (₹)")}</strong> <span className="muted">{_("One row with no label = one fixed price. For several portions give each a label (e.g. Half, Full).")}</span>
         {rows.map((p, i) => (
           <div className="row" key={i} style={{ marginTop: 6 }}>
@@ -61,6 +65,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
               <div className="row" style={{ justifyContent: "space-between" }}><h3>{i.name}</h3><span className={`badge ${i.available ? "active" : "inactive"}`}>{i.available ? _("Available") : _("Off")}</span></div>
               <div className="muted" style={{ fontSize: ".85rem" }}>{cats.find((c) => c.id === i.category_id)?.name}</div>
               <div style={{ fontWeight: 650 }}>{por(i.id).map((p) => `${p.label ? p.label + " " : ""}${inr(p.price_paise)}${p.available ? "" : ` (${_("off")})`}`).join(" · ")}</div>
+              {(i.spice_level != null || i.allergens || i.deal) && <div className="muted" style={{ fontSize: ".8rem" }}>
+                {i.spice_level != null && (["🌶️".repeat(i.spice_level) || _("Not spicy")])}
+                {i.spice_level != null && i.allergens && " · "}
+                {i.allergens}
+                {i.deal && <> · <strong>{i.deal}</strong></>}
+              </div>}
               <div className="row" style={{ marginTop: "auto", paddingTop: 6 }}>
                 <a className="btn alt" href={`/admin/menu?edit=${i.id}#item-form`}>{_("Edit")}</a>
                 <form action={toggleItem}><input type="hidden" name="id" value={i.id} /><button className="alt">{i.available ? _("Turn off") : _("Turn on")}</button></form>

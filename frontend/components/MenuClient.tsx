@@ -38,10 +38,16 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
             return (
               <div className="mcard" key={i.id} style={ok ? undefined : { opacity: .6 }}>
                 <div className="ph">{i.image && <img src={`/api/img/${i.image}`} alt={i.name} loading="lazy" />}
-                  {i.veg !== null && <span className="vt"><span className={`dot ${i.veg ? "v" : "n"}`} />{i.veg ? labels.veg : labels.nonveg}</span>}</div>
+                  {i.veg !== null && <span className="vt"><span className={`dot ${i.veg ? "v" : "n"}`} />{i.veg ? labels.veg : labels.nonveg}</span>}
+                  {i.deal && <span className="deal">{i.deal}</span>}</div>
                 <div className="info">
                   <h3>{i.name}</h3>
                   {i.description && <p className="d">{i.description}</p>}
+                  {(i.spice_level != null || i.allergens) && <p className="d muted" style={{ fontSize: ".8rem" }}>
+                    {i.spice_level != null && <span aria-label={`${_("Spice level")}: ${i.spice_level}/3`}>{"🌶️".repeat(i.spice_level) || _("Not spicy")}</span>}
+                    {i.spice_level != null && i.allergens && " · "}
+                    {i.allergens && <span>{_("Contains")}: {i.allergens}</span>}
+                  </p>}
                   {multi && <select aria-label={_("Portion")} value={sel?.id} onChange={(e) => setPick({ ...pick, [i.id]: Number(e.target.value) })}>
                     {i.portions.map((p) => <option key={p.id} value={p.id} disabled={!p.available}>{p.label} — {inr(p.price)}{p.available ? "" : ` (${labels.unavailable})`}</option>)}</select>}
                   <div className="foot">

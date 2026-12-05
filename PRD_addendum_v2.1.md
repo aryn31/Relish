@@ -70,9 +70,9 @@ Tags follow v2.0: **[C]** confirmed, **[P]** proposed (needs approval), **[X]** 
 | D-20 | Waiter-call + live floor map | Build as Release 1.1 (post-launch) once core ordering is stable; requires near-real-time delivery, which is a bigger lift than the "20–30s auto-refresh" baseline in ORD-06 | Pending |
 | D-21 | Tipping | Add as an optional line item on top of the fixed total at checkout (CART-06); keep full-payment rule (PAY-02) but make the "exact amount due" include the tip | Pending |
 | D-22 | Card / Apple Pay / Google Pay via a payment gateway | **Do not fold into Release 1.** This reverses the deliberate v1.0→v2.0 decision to exclude payment gateways (Section 1.1 item 1) and reopens refunds, PCI scope and automatic payment status. Recommend a dedicated Release 2 PRD pass, not an addendum item. | Pending (owner + legal) |
-| D-23 | Automatic email receipt on order completion | Approve for Release 1 — low scope, existing `mail.ts` stub already anticipated this (see `DEPLOY.md` "Before real restaurants use it") | Pending |
+| D-23 | Automatic email receipt on payment confirmation | Approved — implemented. Fires from `/admin/orders/:id/pay` via `backend/src/receipt.ts`, using the existing `sendMail` dev-mail path (still logs to the `emails` table / console until a real provider is wired, per `DEPLOY.md`) | **Implemented** |
 | D-24 | Customer reviews | Defer to Release 2; needs moderation/abuse-control design (fake reviews, review bombing) that hasn't been scoped at all | Pending |
-| D-25 | Allergy info, spice level, "deals" as menu-item fields | Approve for Release 1 as optional MENU fields, same pattern as MENU-05 (veg/non-veg tag) | Pending |
+| D-25 | Allergy info, spice level, "deals" as menu-item fields | Approved — implemented. New optional `items` columns (`allergens`, `spice_level`, `deal`), same nullable-tri-state pattern as MENU-05 (veg/non-veg); surfaced on the admin item form, admin item cards, and the public/preview menu | **Implemented** |
 
 ## E. Recommendation
 

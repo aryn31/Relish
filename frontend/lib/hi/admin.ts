@@ -80,6 +80,9 @@ export const D: Record<string, string> = {
   // Menu
   "Name": "नाम", "Category": "श्रेणी", "Description (optional)": "विवरण (वैकल्पिक)", "Veg / non-veg": "शाकाहारी / मांसाहारी",
   "Not set": "तय नहीं", "Vegetarian": "शाकाहारी", "Non-vegetarian": "मांसाहारी",
+  "Spice level": "तीखापन", "Not spicy": "तीखा नहीं", "Mild": "हल्का तीखा", "Medium": "मध्यम तीखा", "Hot": "ज़्यादा तीखा",
+  "Allergens (optional)": "एलर्जी की जानकारी (वैकल्पिक)", "e.g. Nuts, dairy": "जैसे मेवे, डेयरी",
+  "Deal (optional)": "ऑफ़र (वैकल्पिक)", "e.g. 20% off, Buy 1 Get 1": "जैसे 20% छूट, एक पर एक मुफ़्त",
   "Image (JPEG, PNG or WebP, up to 5 MB)": "फ़ोटो (JPEG, PNG या WebP, 5 MB तक)",
   "Prices (₹)": "कीमतें (₹)",
   "One row with no label = one fixed price. For several portions give each a label (e.g. Half, Full).": "बिना लेबल वाली एक पंक्ति = एक तय कीमत। कई मात्राओं के लिए हर एक को लेबल दें (जैसे हाफ, फुल)।",

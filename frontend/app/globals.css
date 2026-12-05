@@ -156,6 +156,7 @@ table.t th{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:upp
 .mcard .ph{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
 .mcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.mcard:hover .ph img{transform:scale(1.06)}
 .mcard .vt{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);border-radius:99px;padding:4px 10px;font-size:.72rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.mcard .deal{position:absolute;right:12px;top:12px;background:linear-gradient(135deg,var(--saffron),var(--coral));color:#fff;border-radius:99px;padding:4px 10px;font-size:.72rem;font-weight:700}
 .mcard .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .mcard h3{margin:0;font-size:1.08rem}
 .mcard .d{color:var(--muted);font-size:.88rem;margin:0}

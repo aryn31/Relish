@@ -6,6 +6,7 @@ import { getRestaurant, application, fee, feeEnabled, checklist, maybeActivate, 
 import { menuFor, coverFor, publicRestaurant } from "../menu";
 import { saveUpload } from "../files";
 import { upload } from "../upload";
+import { sendReceipt } from "../receipt";
 
 // Owns: /api/admin/* (the restaurant admin dashboard). Every query is scoped to the admin's own restaurant.
 export const router = Router();
@@ -106,7 +107,7 @@ router.delete("/admin/categories/:id", async (req, res) => {
 });
 
 /** Create (id 0/absent) or update an item. Multipart: `data` = JSON of the item fields
- *  ({ id, name, category_id, description, veg, available, plabel[], pprice[], punavail[] }), optional file `image`. */
+ *  ({ id, name, category_id, description, veg, allergens, spice, deal, available, plabel[], pprice[], punavail[] }), optional file `image`. */
 router.post("/admin/items", upload.single("image"), async (req, res) => {
   const { rid } = await menuAdmin(req);
   let d: Record<string, unknown> = {};
@@ -114,6 +115,10 @@ router.post("/admin/items", upload.single("image"), async (req, res) => {
   const arr = (v: unknown) => (Array.isArray(v) ? v : v == null ? [] : [v]).map((x) => String(x ?? ""));
   const iid = num(d.id) || 0, name = str(d.name);
   const cat = num(d.category_id), veg = str(d.veg);
+  const spiceStr = str(d.spice);
+  if (spiceStr && !["0", "1", "2", "3"].includes(spiceStr)) fail("Invalid spice level.");
+  const spice = spiceStr ? Number(spiceStr) : null;
+  const allergens = str(d.allergens).slice(0, 300), deal = str(d.deal).slice(0, 120);
   const labels = arr(d.plabel), prices = arr(d.pprice);
   const portions: { label: string; paise: number }[] = [];
   for (let i = 0; i < prices.length; i++) {
@@ -139,11 +144,13 @@ router.post("/admin/items", upload.single("image"), async (req, res) => {
     let itemId = iid;
     if (iid) {
       if (!(await db.prepare("SELECT 1 FROM items WHERE id=? AND restaurant_id=?").get(iid, rid))) throw new Error("nf");
-      await db.prepare("UPDATE items SET name=?,description=?,category_id=?,veg=?,available=? WHERE id=?").run(name, description, cat, vegV, avail, iid);
+      await db.prepare("UPDATE items SET name=?,description=?,category_id=?,veg=?,allergens=?,spice_level=?,deal=?,available=? WHERE id=?")
+        .run(name, description, cat, vegV, allergens || null, spice, deal || null, avail, iid);
       if (image) await db.prepare("UPDATE items SET image=? WHERE id=?").run(image, iid);
       await db.prepare("DELETE FROM portions WHERE item_id=?").run(iid);
     } else {
-      itemId = Number((await db.prepare("INSERT INTO items(restaurant_id,category_id,name,description,image,veg,available) VALUES(?,?,?,?,?,?,?)").run(rid, cat, name, description, image ?? null, vegV, avail)).lastInsertRowid);
+      itemId = Number((await db.prepare("INSERT INTO items(restaurant_id,category_id,name,description,image,veg,allergens,spice_level,deal,available) VALUES(?,?,?,?,?,?,?,?,?,?)")
+        .run(rid, cat, name, description, image ?? null, vegV, allergens || null, spice, deal || null, avail)).lastInsertRowid);
     }
     for (let i = 0; i < portions.length; i++) await db.prepare("INSERT INTO portions(item_id,label,price_paise,available) VALUES(?,?,?,?)").run(itemId, portions[i].label, portions[i].paise, unavail.has(String(i)) ? 0 : 1);
   });
@@ -254,6 +261,7 @@ router.post("/admin/orders/:id/pay", async (req, res) => {
   const rs = await db.prepare("UPDATE orders SET payment_status='paid', paid_by=?, paid_at=datetime('now'), updated_at=datetime('now') WHERE id=? AND payment_status='pending' AND status!='cancelled'").run(u.id, o.id);
   if (!rs.changes) fail("Already confirmed.", 409);
   await log(u.id, "payment_confirmed", `order ${o.id} ${o.payment_method} ${o.total_paise}`);
+  await sendReceipt(o.id);
   ok(res, { message: "Payment marked as paid." });
 });
 router.post("/admin/orders/:id/cancel-decision", async (req, res) => {
