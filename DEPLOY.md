@@ -121,6 +121,19 @@ S3_BUCKET=<bucket name>
 Images already in the database keep working. The bucket can stay private, because the backend serves images itself.
 With a bucket, back up both the database and the bucket.
 
+## Email (optional)
+
+By default emails (verification, password reset, application status, order receipts…) are only logged
+to the console and `/super/emails`. To actually send them via Gmail SMTP, add these to the **backend**:
+```
+SMTP_USER=relish976@gmail.com
+SMTP_PASS=<Gmail App Password>
+```
+`SMTP_PASS` is a **Gmail App Password**, not the account's login password — Gmail SMTP rejects plain
+account passwords. Generate one at Google Account → Security → 2-Step Verification (must be turned on
+first) → App passwords, using the `relish976@gmail.com` account. Every email is still recorded at
+`/super/emails` whether or not SMTP is configured.
+
 ## CI/CD
 
 `.github/workflows/ci.yml` runs on every push and pull request. It type-checks both projects,
@@ -164,6 +177,7 @@ Images live in the database, so that file is a complete backup.
 ## Before real restaurants use it
 
 - Keep `DEMO_MODE=false`.
-- Email is not connected: password-reset links and owner notices appear only at `/super/emails`.
-  Connect a provider in `backend/src/mail.ts`.
+- Email sends via Gmail SMTP (`relish976@gmail.com`) once `SMTP_PASS` is set on the backend — a Gmail
+  App Password (Google Account → Security → 2-Step Verification → App passwords), not the account's
+  login password. Without it, emails are only logged to the console and `/super/emails`.
 - Add the real Terms of Service and Privacy Policy text.

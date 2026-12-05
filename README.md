@@ -499,7 +499,7 @@ Before onboarding active merchants:
 - [ ] Generate a secure 64-character session secret (`openssl rand -base64 48`).
 - [ ] Update `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` to enterprise-managed credentials.
 - [ ] Verify `BASE_URL` matches the final custom domain without a trailing slash (critical for printed table QR codes).
-- [ ] Connect a production SMTP/transactional email provider in `backend/src/mail.ts`.
+- [x] Email sends via Gmail SMTP (`relish976@gmail.com`) — set `SMTP_PASS` (a Gmail App Password) on the backend to activate it; see `DEPLOY.md` "Email (optional)".
 - [ ] Verify SSL enforcement (`DATABASE_SSL=true`) when connecting to remote managed databases.
 
 ---
