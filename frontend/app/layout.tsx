@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Plus_Jakarta_Sans, Fraunces, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Bricolage_Grotesque, Noto_Sans_Devanagari } from "next/font/google";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getUser } from "@/lib/auth";
@@ -10,8 +10,8 @@ import LangSwitch from "@/components/LangSwitch";
 import { signOut } from "./actions/auth";
 import { I18nProvider } from "@/components/I18n";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font", display: "swap" });
-const serif = Fraunces({ subsets: ["latin"], variable: "--display", display: "swap", axes: ["opsz"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display", display: "swap" });
 const deva = Noto_Sans_Devanagari({ subsets: ["devanagari", "latin"], variable: "--font-hi", display: "swap" });
 export const metadata: Metadata = { title: "Relish", description: "Discover restaurants, browse menus and order." };
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const home = u?.role === "super_admin" ? "/super" : u?.role === "restaurant_admin" ? "/admin" : null;
   return (
     <html lang={lang}><head><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
-      <body className={`${sans.variable} ${serif.variable} ${deva.variable}`}>
+      <body className={`${sans.variable} ${display.variable} ${deva.variable}`}>
         <header className="top"><div className="in">
           <Link href="/" className="logo"><Logo />{t("site")}</Link>
           <nav>
