@@ -68,23 +68,44 @@ DEMO_MODE=false
 - Sign in at `/login` with `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD`.
 - Optional: *Settings → Deploy → Healthcheck Path* = `/api/health` on both services.
 
-## 5. Demo data (optional)
+## 5. Demo data in production (optional)
 
-Postgres service → **Connect** → copy the **Public Network** URL, then on your computer:
+Demo accounts all use the password `Demo@1234` (list in README.md). Demo data is recognised by email
+(`@demo.com` / `.demo`), so it can be removed later without touching real restaurants, accounts or orders.
 
+You need the production database connection string. For Neon: **Connect** → copy the connection string
+(show the password; remove `&channel_binding=require` from the end). Keep the double quotes.
+
+### Add demo data
 ```bash
 cd ~/Desktop/restro-menu/backend
-DATABASE_URL="<public url>" npm run seed
-DATABASE_URL="<public url>" npm run photos
+export DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=verify-full"
+export DATABASE_SSL=true
+npm run seed
+npm run photos
 ```
+Then, to show the clickable demo-accounts panel on the login page: Vercel → Environment Variables →
+`DEMO_MODE=true` → redeploy.
 
-To remove the demo data later (real restaurants, accounts and orders are kept):
+### Remove demo data
 ```bash
-DATABASE_URL="<public url>" npm run unseed            # dry run: shows what would be removed
-DATABASE_URL="<public url>" npm run unseed -- --yes   # removes it
+cd ~/Desktop/restro-menu/backend
+export DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=verify-full"
+export DATABASE_SSL=true
+npm run unseed
+npm run unseed -- --yes
 ```
+- `npm run unseed` is a dry run: it only shows what would be removed.
+- `npm run unseed -- --yes` removes it: demo restaurants, accounts, menus, orders, images, emails and photo credits.
+- Afterwards set `DEMO_MODE=false` on Vercel and redeploy.
+- Orders that real customers placed at demo restaurants are removed too.
 
-(Add `DATABASE_SSL=true` in front if your provider requires TLS.)
+### Troubleshooting
+- `getaddrinfo ENOTFOUND …neon.tech`: your internet provider's DNS can't find Neon (common on Jio).
+  Switch your Mac's DNS to public DNS, then retry:
+  `networksetup -setdnsservers Wi-Fi 1.1.1.1 8.8.8.8` (undo: `networksetup -setdnsservers Wi-Fi empty`).
+- `number expected` in zsh: you pasted a line with a `# comment`; run the commands without comments.
+- `password authentication failed`: the password in `DATABASE_URL` is wrong or still `********`.
 
 ## Image bucket (optional)
 
