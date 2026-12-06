@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <p className="row" style={{ marginTop: 18 }}>{page > 1 && <Link className="btn alt" href={qs(page - 1)}>← {t("prev")}</Link>}{list.length > PAGE && <Link className="btn alt" href={qs(page + 1)}>{t("next")} →</Link>}</p>
       </section>
 
-      <div className="sec-head"><div><span className="eyebrow">{_("How it works")}</span><h2>{_("From table to plate in three taps")}</h2></div></div>
+      <div className="sec-head" id="how-it-works"><div><span className="eyebrow">{_("How it works")}</span><h2>{_("From table to plate in three taps")}</h2></div></div>
       <section className="howsplit">
         <div><h3>{t("how_c")}</h3>
           {[t("how_c1"), t("how_c2"), t("how_c3")].map((s, i) => <div className="step" key={i}><b>{i + 1}</b><span>{s}</span></div>)}</div>

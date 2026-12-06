@@ -31,12 +31,16 @@ header.top nav{display:flex;gap:26px;align-items:center;margin-left:auto;font-si
 header.top nav a:not(.btn){display:inline-flex;align-items:center;gap:6px;color:#3b4a40;text-decoration:none;padding:3px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 header.top nav a:not(.btn):hover{color:var(--coral);border-color:var(--saffron)}
 header.top nav .btn{margin-left:4px}
-footer{margin-top:80px;padding:36px 24px 28px;color:var(--muted);font-size:.9rem;border-top:2px solid var(--fg)}
+footer{margin-top:88px;padding:56px 24px 28px;color:var(--muted);font-size:.9rem;border-top:2px solid var(--fg)}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--coral)}
-footer .fin{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
-footer .flogo{display:flex;align-items:center;gap:8px;font-family:var(--display),system-ui,sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent2)}
-footer .flinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
-footer .fsocial{display:flex;gap:10px}
+footer .fin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px}
+footer .fcol{display:flex;flex-direction:column;gap:11px;min-width:0}
+footer .fcol h4{margin:0 0 3px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+footer .fcol a{font-size:.92rem}
+footer .fnote{margin:0 0 2px;line-height:1.5}
+footer .flogo{display:flex;align-items:center;gap:8px;font-family:var(--display),system-ui,sans-serif;font-weight:800;font-size:1.25rem;color:var(--accent2)}
+footer .fbrand p{margin:2px 0 0;max-width:280px;line-height:1.5}
+footer .fsocial{display:flex;gap:10px;margin-top:4px}
 footer .ficon{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--soft);color:var(--accent2);transition:background .15s,color .15s,transform .15s}
 footer .ficon:hover{background:var(--accent2);color:#fff;transform:translateY(-2px)}
 footer .fcopy{max-width:1180px;margin:24px auto 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:.82rem}
@@ -142,7 +146,7 @@ table.t th{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:upp
 .rcard:hover .go{opacity:1;transform:none}
 
 /* ---- sections ---- */
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:72px 0 22px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:72px 0 22px;scroll-margin-top:84px}
 .sec-head h2{margin:6px 0 0;font-family:var(--display),system-ui,sans-serif;font-size:2.3rem;font-weight:800;letter-spacing:-.025em}
 
 /* ---- how it works / benefits: rule-separated columns, no boxed tiles ---- */
@@ -229,7 +233,8 @@ table.t th{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:upp
 .stat h1{margin:0;line-height:1;font-size:2rem;font-weight:800}
 .stat .muted{font-size:.84rem;font-weight:550}
 
-@media(max-width:960px){.hero .in{padding:48px 24px 40px}.strip{display:none}.hero h1{font-size:2.8rem}.howsplit{grid-template-columns:1fr;gap:40px}.auth{grid-template-columns:1fr}.auth .pic{display:none}.mhero{height:240px}.mhero h1{font-size:2.1rem}.sec-head h2{font-size:1.8rem}.cta h2{font-size:2rem}}
+@media(max-width:960px){.hero .in{padding:48px 24px 40px}.strip{display:none}.hero h1{font-size:2.8rem}.howsplit{grid-template-columns:1fr;gap:40px}.auth{grid-template-columns:1fr}.auth .pic{display:none}.mhero{height:240px}.mhero h1{font-size:2.1rem}.sec-head h2{font-size:1.8rem}.cta h2{font-size:2rem}footer .fin{grid-template-columns:1fr 1fr}footer .fbrand{grid-column:1 / -1}}
+@media(max-width:520px){footer .fin{grid-template-columns:1fr}}
 @media(max-width:800px){.shell{grid-template-columns:1fr;padding:8px}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}.side .out{margin:0}.side small{display:none}.content{padding:16px;min-height:0}header.top nav a:not(.btn){padding:8px 10px}header.top .in{flex-wrap:wrap}main{padding:16px}}
 .addbtn{font-size:1.5rem;line-height:1;font-weight:500;padding:0 0 3px}
 .hero .search button{display:inline-flex;gap:8px}

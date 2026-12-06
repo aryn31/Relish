@@ -44,13 +44,32 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <I18nProvider lang={lang}>{children}</I18nProvider>
         <footer>
           <div className="fin">
-            <Link href="/" className="flogo"><Logo size={22} />{t("site")}</Link>
-            <nav className="flinks">
-              <Link href="/terms">{t("terms")}</Link><Link href="/privacy">{t("privacy")}</Link><Link href="/credits">{_("Photo credits")}</Link>
-            </nav>
-            <div className="fsocial">
-              <a className="ficon" href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer" aria-label={_("Instagram")}><InstagramGlyph /></a>
-              <a className="ficon" href="mailto:relish976@gmail.com" aria-label={_("Email")}><Icon name="mail" size={17} /></a>
+            <div className="fcol fbrand">
+              <Link href="/" className="flogo"><Logo size={24} />{t("site")}</Link>
+              <p>{_("Dine-in ordering for restaurants and the people who eat at them.")}</p>
+              <div className="fsocial">
+                <a className="ficon" href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer" aria-label={_("Instagram")}><InstagramGlyph /></a>
+                <a className="ficon" href="mailto:relish976@gmail.com" aria-label={_("Email")}><Icon name="mail" size={17} /></a>
+              </div>
+            </div>
+            <div className="fcol">
+              <h4>{_("Company")}</h4>
+              <Link href="/#restaurants">{_("Find Restaurants")}</Link>
+              <Link href="/#how-it-works">{_("How It Works")}</Link>
+              <Link href="/owner/register">{t("register_cta")}</Link>
+              <Link href="/login">{t("signin")}</Link>
+            </div>
+            <div className="fcol">
+              <h4>{_("Legal")}</h4>
+              <Link href="/terms">{t("terms")}</Link>
+              <Link href="/privacy">{t("privacy")}</Link>
+              <Link href="/credits">{_("Photo credits")}</Link>
+            </div>
+            <div className="fcol">
+              <h4>{_("Get in Touch")}</h4>
+              <p className="fnote">{_("Questions, feedback or a partnership idea — we'd love to hear from you.")}</p>
+              <a href="mailto:relish976@gmail.com">relish976@gmail.com</a>
+              <a href="https://www.instagram.com/maurya__shubh/" target="_blank" rel="noopener noreferrer">{_("Instagram")}</a>
             </div>
           </div>
           <div className="fcopy">{_("© {year} Relish · Made with love for restaurants and the people who eat at them.", { year: new Date().getFullYear() })}</div>

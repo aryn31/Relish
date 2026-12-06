@@ -14,4 +14,8 @@ export const D: Record<string, string> = {
   "Returned for corrections": "सुधार के लिए लौटाया", "Rejected": "अस्वीकृत", "Email not verified yet": "ईमेल अभी सत्यापित नहीं", "Draft, not submitted yet": "ड्राफ़्ट, अभी जमा नहीं किया",
   "Has pending and past orders": "लंबित और पुराने ऑर्डर हैं", "No orders yet": "अभी कोई ऑर्डर नहीं",
   "© {year} Relish · Made with love for restaurants and the people who eat at them.": "© {year} Relish · रेस्टोरेंट और उनके ग्राहकों के लिए प्यार से बनाया गया।",
+  "Company": "कंपनी", "Legal": "कानूनी", "Get in Touch": "संपर्क करें",
+  "Find Restaurants": "रेस्टोरेंट खोजें", "How It Works": "यह कैसे काम करता है",
+  "Dine-in ordering for restaurants and the people who eat at them.": "रेस्टोरेंट और उनके ग्राहकों के लिए डाइन-इन ऑर्डरिंग।",
+  "Questions, feedback or a partnership idea — we'd love to hear from you.": "सवाल, सुझाव या साझेदारी का विचार — हमें आपसे सुनकर खुशी होगी।",
 };
