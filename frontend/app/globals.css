@@ -119,6 +119,7 @@ table.t th{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:upp
 
 /* ---- hero: full-bleed band, breaks out of the page container ---- */
 .hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);color:#fff;overflow:hidden;background:var(--grad)}
+main>.hero:first-child{margin-top:-24px}
 .hero .in{max-width:740px;margin:0 auto;padding:76px 24px 52px;text-align:center}
 .hero .eyebrow{justify-content:center;color:#e0b56a}
 .hero h1{font-family:var(--display),system-ui,sans-serif;font-size:4.6rem;line-height:.96;margin:22px 0 20px;font-weight:800;letter-spacing:-.035em}
@@ -248,7 +249,7 @@ a.card h1{color:var(--fg)}a.card h1.bad{color:var(--bad)}
   header.top nav a:not(.btn){padding:8px;font-size:.85rem}header.top nav a:not(.btn):first-child{display:none}
   header.top nav .btn{padding:9px 14px;font-size:.78rem;white-space:nowrap;margin-left:2px}
   header.top nav select{padding:6px 8px;font-size:.8rem}
-  main{padding:16px 14px}.hero .in{padding:36px 20px}.hero h1{font-size:2.2rem}.stats{gap:20px}.mhero .in{padding:22px}
+  main{padding:16px 14px}main>.hero:first-child{margin-top:-16px}.hero .in{padding:36px 20px}.hero h1{font-size:2.2rem}.stats{gap:20px}.mhero .in{padding:22px}
 }
 @media(max-width:600px){
   header.top nav{width:100%;justify-content:space-between;margin-left:0;flex-wrap:nowrap}
