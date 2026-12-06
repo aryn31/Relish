@@ -4,6 +4,7 @@ import { db, log, rateOk, setting } from "../db";
 import { ok, fail, str } from "../http";
 import { currentUser, requireUser } from "../auth";
 import { getRestaurant } from "../restaurant";
+import { inWindow } from "../menu";
 
 // Owns: /api/cart/*, /api/orders*
 export const router = Router();
@@ -15,9 +16,9 @@ type PlaceResult = { error: string } | { publicId: string };
 async function resolve(rid: number, lines: In[]): Promise<CheckedLine[]> {
   return Promise.all(lines.map(async (l) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const p = (await db.prepare(`SELECT p.id,p.label,p.price_paise,p.available pa,i.name,i.available ia,i.deleted FROM portions p JOIN items i ON i.id=p.item_id WHERE p.id=? AND i.restaurant_id=?`).get(l.portionId, rid)) as any;
+    const p = (await db.prepare(`SELECT p.id,p.label,p.price_paise,p.available pa,i.name,i.available ia,i.avail_from,i.avail_to,i.deleted FROM portions p JOIN items i ON i.id=p.item_id WHERE p.id=? AND i.restaurant_id=?`).get(l.portionId, rid)) as any;
     const qty = Math.max(1, Math.min(50, Math.floor(l.qty) || 1));
-    return p ? { portionId: p.id, itemName: p.name, portionName: p.label, price: p.price_paise, qty, ok: !!p.pa && !!p.ia && !p.deleted }
+    return p ? { portionId: p.id, itemName: p.name, portionName: p.label, price: p.price_paise, qty, ok: !!p.pa && !!p.ia && !p.deleted && inWindow(p.avail_from, p.avail_to) }
              : { portionId: l.portionId, itemName: "Unavailable item", portionName: "", price: 0, qty, ok: false };
   }));
 }

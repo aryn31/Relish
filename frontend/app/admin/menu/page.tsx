@@ -7,7 +7,7 @@ import Confirm from "@/components/Confirm";
 import Select from "@/components/Select";
 import { tr } from "@/lib/i18n";
 
-type Item = { id: number; name: string; description: string; image: string | null; veg: number | null; allergens: string | null; spice_level: number | null; deal: string | null; available: number; category_id: number };
+type Item = { id: number; name: string; description: string; image: string | null; veg: number | null; allergens: string | null; spice_level: number | null; deal: string | null; available: number; avail_from: string | null; avail_to: string | null; category_id: number };
 type Portion = { id: number; label: string; price_paise: number; available: number };
 
 type TF = (s: string, vars?: Record<string, string | number>) => string;
@@ -36,6 +36,11 @@ function ItemForm({ item, portions, cats, _ }: { item?: Item; portions: Portion[
             <label style={{ margin: 0, fontWeight: 400 }}><input type="checkbox" name="punavail" value={i} defaultChecked={p ? !p.available : false} /> {_("unavailable")}</label>
           </div>))}
       </div>
+      <div><strong>{_("Available hours (optional)")}</strong> <span className="muted">{_("Only orderable between these times each day (India time). Leave both empty for all day. Overnight windows like 22:00 to 02:00 work too.")}</span>
+        <div className="row" style={{ marginTop: 6 }}>
+          <div><label>{_("From")}</label><input type="time" name="avail_from" defaultValue={item?.avail_from ?? ""} /></div>
+          <div><label>{_("To")}</label><input type="time" name="avail_to" defaultValue={item?.avail_to ?? ""} /></div>
+        </div></div>
       <label style={{ fontWeight: 400 }}><input type="checkbox" name="available" defaultChecked={item ? !!item.available : true} /> {_("Available to order")}</label>
       <button>{item ? _("Save item") : _("Add item")}</button>
     </form>
@@ -67,7 +72,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
             <div className="ph">{i.image && <img src={`/api/img/${i.image}`} alt="" />}</div>
             <div className="b">
               <div className="row" style={{ justifyContent: "space-between" }}><h3>{i.name}</h3><span className={`badge ${i.available ? "active" : "inactive"}`}>{i.available ? _("Available") : _("Off")}</span></div>
-              <div className="muted" style={{ fontSize: ".85rem" }}>{cats.find((c) => c.id === i.category_id)?.name}</div>
+              <div className="muted" style={{ fontSize: ".85rem" }}>{cats.find((c) => c.id === i.category_id)?.name}{i.avail_from && i.avail_to && ` · 🕒 ${i.avail_from}–${i.avail_to}`}</div>
               <div style={{ fontWeight: 650 }}>{por(i.id).map((p) => `${p.label ? p.label + " " : ""}${inr(p.price_paise)}${p.available ? "" : ` (${_("off")})`}`).join(" · ")}</div>
               {(i.spice_level != null || i.allergens || i.deal) && <div className="muted" style={{ fontSize: ".8rem" }}>
                 {i.spice_level != null && (["🌶️".repeat(i.spice_level) || _("Not spicy")])}

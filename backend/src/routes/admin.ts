@@ -3,7 +3,7 @@ import { db, log } from "../db";
 import { fail, ok, str, num, id } from "../http";
 import { requireRestAdmin } from "../auth";
 import { getRestaurant, application, fee, feeEnabled, checklist, maybeActivate, normPhone } from "../restaurant";
-import { menuFor, coverFor, publicRestaurant } from "../menu";
+import { menuFor, coverFor, publicRestaurant, toMin } from "../menu";
 import { saveUpload } from "../files";
 import { upload } from "../upload";
 import { sendReceipt } from "../receipt";
@@ -138,19 +138,22 @@ router.post("/admin/items", upload.single("image"), async (req, res) => {
   if (up) { if ("error" in up) fail(up.error); else image = up.name; }
 
   const description = str(d.description);
+  const tFrom = str(d.avail_from), tTo = str(d.avail_to);
+  if ((tFrom || tTo) && (toMin(tFrom) === null || toMin(tTo) === null)) fail("Set both a start and an end time (HH:MM), or leave both empty.");
+  if (tFrom && tFrom === tTo) fail("Start and end time can't be the same.");
   const vegV = veg === "1" ? 1 : veg === "0" ? 0 : null, avail = d.available ? 1 : 0;
   const unavail = new Set(arr(d.punavail));
   const tx = db.transaction(async () => {
     let itemId = iid;
     if (iid) {
       if (!(await db.prepare("SELECT 1 FROM items WHERE id=? AND restaurant_id=?").get(iid, rid))) throw new Error("nf");
-      await db.prepare("UPDATE items SET name=?,description=?,category_id=?,veg=?,allergens=?,spice_level=?,deal=?,available=? WHERE id=?")
-        .run(name, description, cat, vegV, allergens || null, spice, deal || null, avail, iid);
+      await db.prepare("UPDATE items SET name=?,description=?,category_id=?,veg=?,allergens=?,spice_level=?,deal=?,available=?,avail_from=?,avail_to=? WHERE id=?")
+        .run(name, description, cat, vegV, allergens || null, spice, deal || null, avail, tFrom || null, tTo || null, iid);
       if (image) await db.prepare("UPDATE items SET image=? WHERE id=?").run(image, iid);
       await db.prepare("DELETE FROM portions WHERE item_id=?").run(iid);
     } else {
-      itemId = Number((await db.prepare("INSERT INTO items(restaurant_id,category_id,name,description,image,veg,allergens,spice_level,deal,available) VALUES(?,?,?,?,?,?,?,?,?,?)")
-        .run(rid, cat, name, description, image ?? null, vegV, allergens || null, spice, deal || null, avail)).lastInsertRowid);
+      itemId = Number((await db.prepare("INSERT INTO items(restaurant_id,category_id,name,description,image,veg,allergens,spice_level,deal,available,avail_from,avail_to) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
+        .run(rid, cat, name, description, image ?? null, vegV, allergens || null, spice, deal || null, avail, tFrom || null, tTo || null)).lastInsertRowid);
     }
     for (let i = 0; i < portions.length; i++) await db.prepare("INSERT INTO portions(item_id,label,price_paise,available) VALUES(?,?,?,?)").run(itemId, portions[i].label, portions[i].paise, unavail.has(String(i)) ? 0 : 1);
   });

@@ -62,7 +62,7 @@ export default function MenuClient({ restaurantId, slug, name, menu, labels, dis
                     options={i.portions.map((p) => ({ value: String(p.id), label: `${p.label} — ${inr(p.price)}${p.available ? "" : ` (${labels.unavailable})`}`, disabled: !p.available }))} />}
                   <div className="foot">
                     <span className="price">{inr((sel ?? i.portions[0]).price)}</span>
-                    {!ok ? <span className="badge cancelled">{labels.unavailable}</span> :
+                    {!ok ? <span className="badge cancelled">{i.timed_off ? `${labels.available_at} ${i.avail_from}–${i.avail_to}` : labels.unavailable}</span> :
                      curQty > 0 ? <div className="qty">
                        <button aria-label={_("Decrease")} disabled={disabled} onClick={() => dec(i)}>−</button>
                        <b>{curQty}</b>

@@ -35,6 +35,7 @@ export async function saveItem(fd: FormData) {
   const data = {
     id: n(fd, "id") || 0, name: s(fd, "name"), category_id: n(fd, "category_id"), description: s(fd, "description"), veg: s(fd, "veg"),
     spice: s(fd, "spice"), allergens: s(fd, "allergens"), deal: s(fd, "deal"),
+    avail_from: s(fd, "avail_from"), avail_to: s(fd, "avail_to"),
     available: fd.get("available") ? 1 : 0,
     plabel: fd.getAll("plabel").map(String), pprice: fd.getAll("pprice").map(String), punavail: fd.getAll("punavail").map(String),
   };

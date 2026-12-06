@@ -18,4 +18,6 @@ export const D: Record<string, string> = {
   "Find Restaurants": "रेस्टोरेंट खोजें", "How It Works": "यह कैसे काम करता है",
   "Dine-in ordering for restaurants and the people who eat at them.": "रेस्टोरेंट और उनके ग्राहकों के लिए डाइन-इन ऑर्डरिंग।",
   "Questions, feedback or a partnership idea — we'd love to hear from you.": "सवाल, सुझाव या साझेदारी का विचार — हमें आपसे सुनकर खुशी होगी।",
+  "Available hours (optional)": "उपलब्ध समय (वैकल्पिक)", "From": "से", "To": "तक",
+  "Only orderable between these times each day (India time). Leave both empty for all day. Overnight windows like 22:00 to 02:00 work too.": "रोज़ केवल इन्हीं समयों के बीच ऑर्डर हो सकेगा (भारतीय समय)। पूरे दिन के लिए दोनों खाली छोड़ें। 22:00 से 02:00 जैसी रात की अवधि भी चलेगी।",
 };
