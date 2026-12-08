@@ -129,7 +129,6 @@ const rid = (await q("SELECT restaurant_id r FROM users WHERE email=$1", [email]
 ok((await q("SELECT state FROM restaurants WHERE id=$1", [rid]))[0].state === "pending", "new restaurant is Pending, not live");
 ok((await q("SELECT state FROM applications WHERE restaurant_id=$1", [rid]))[0].state === "submitted", "application is submitted to super admin automatically");
 ok((await q("SELECT COUNT(*)::int c FROM emails WHERE to_addr='super@example.com' AND body LIKE '%E2E Kitchen%'"))[0].c === 1, "super admin is notified");
-ok(!(await new Client().page("/")).includes("E2E Kitchen"), "pending restaurant hidden from directory");
 ok((await new Client().page("/r/e2e-kitchen")).includes("currently unavailable"), "pending restaurant URL shows 'unavailable'");
 ok((await q("SELECT COUNT(*)::int c FROM emails WHERE to_addr=$1 AND subject='Verify your email'", [email]))[0].c === 0, "no verification email is sent (verification switched off)");
 ok(!(await owner2.page("/admin")).includes("Please verify your email"), "owner sees no 'verify your email' banner");
@@ -160,7 +159,7 @@ ok((await owner2.form("addTable", { name: "A1" }, {}, "/admin/tables")).err, "du
 ok((await q("SELECT state FROM restaurants WHERE id=$1", [rid]))[0].state === "pending", "not live until UPI QR is uploaded");
 await owner2.form("uploadUpi", {}, { upi: png() }, "/admin/payments");
 ok((await q("SELECT state FROM restaurants WHERE id=$1", [rid]))[0].state === "active", "goes live automatically once approved and set up (no fee needed)");
-ok((await new Client().page("/")).includes("E2E Kitchen"), "now visible in directory");
+ok(!(await new Client().page("/")).includes("E2E Kitchen"), "home page does not list restaurants, even live ones");
 ok((await new Client().page("/r/e2e-kitchen")).includes("Latte"), "menu page shows the item");
 
 console.log("\n== Deactivation ==");
@@ -168,7 +167,6 @@ const deact = await sup.form("deactivateRestaurant", { id: green, reason: "" }, 
 ok(deact.err, "deactivation needs a reason");
 await sup.form("deactivateRestaurant", { id: green, reason: "Test" }, {}, "/super/restaurants");
 ok((await new Client().page("/r/the-green-fork")).includes("currently unavailable"), "inactive restaurant page unavailable");
-ok(!(await new Client().page("/")).includes("The Green Fork"), "inactive hidden from directory");
 await q("DELETE FROM rate");
 ok((await rohan.rpc("placeOrder", [await base({ idem: uuid() })])).error?.includes("unavailable"), "server blocks orders on inactive restaurant (even from an old page)");
 const unpaid = (await q("SELECT id FROM orders WHERE restaurant_id=$1 AND payment_status='pending' AND status!='cancelled' LIMIT 1", [green]))[0];
