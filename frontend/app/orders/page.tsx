@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
   const { orders } = await load<{ orders: Order[] }>("/api/orders", "/orders");
   return (
     <main style={{ maxWidth: 820 }}><PageHead title={t("my_orders")} sub={_("Track your orders and payments.")} /><Flash sp={sp} /><AutoRefresh seconds={25} />
-      {orders.length === 0 && <p className="muted">{_("No orders yet.")} <Link href="/#restaurants">{t("find")}</Link></p>}
+      {orders.length === 0 && <p className="muted">{_("No orders yet.")} {_("Scan the QR code at your table to order.")}</p>}
       <div className="stack">{orders.map((o) => (
         <Link key={o.id} href={`/orders/${o.public_id}`} className="card ordcard">
           {o.cover ? <img className="im" src={`/api/img/${o.cover}`} alt="" /> : <div className="im" />}

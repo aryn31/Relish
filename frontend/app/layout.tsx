@@ -13,7 +13,7 @@ import { I18nProvider } from "@/components/I18n";
 const sans = Inter({ subsets: ["latin"], variable: "--font", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display", display: "swap" });
 const deva = Noto_Sans_Devanagari({ subsets: ["devanagari", "latin"], variable: "--font-hi", display: "swap" });
-export const metadata: Metadata = { title: "Relish", description: "Discover restaurants, browse menus and order." };
+export const metadata: Metadata = { title: "Relish", description: "QR menus and dine-in ordering for restaurants." };
 export const dynamic = "force-dynamic";
 
 /** Lucide dropped brand glyphs; this is Feather's instagram.svg (same MIT-licensed lineage lucide forked from), kept local since it's a one-off. */
@@ -32,13 +32,12 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <header className="top"><div className="in">
           <Link href="/" className="logo"><Logo />{t("site")}</Link>
           <nav>
-            <Link href="/#restaurants"><Icon name="search" size={16} />{t("find")}</Link>
             {u?.role === "customer" && <Link href="/orders"><Icon name="receipt" size={16} />{t("my_orders")}</Link>}
             {home && <Link href={home}><Icon name="dash" size={16} />{_("Dashboard")}</Link>}
             <LangSwitch lang={lang} />
             {u ? <form action={signOut}><button className="userpill" title={t("signout")}><i>{u.name.trim()[0]?.toUpperCase()}</i><span>{u.name.split(" ")[0]} · {t("signout")}</span></button></form>
               : <Link href="/login">{t("signin")}</Link>}
-            {(!u || u.role === "customer") && <Link className="btn hot" href="/owner/register">{t("register_cta")}</Link>}
+            {!u && <Link className="btn hot" href="/owner/register">{t("register_cta")}</Link>}
           </nav>
         </div></header>
         <I18nProvider lang={lang}>{children}</I18nProvider>
@@ -54,10 +53,9 @@ export default async function Root({ children }: { children: React.ReactNode }) 
             </div>
             <div className="fcol">
               <h4>{_("Company")}</h4>
-              <Link href="/#restaurants">{_("Find Restaurants")}</Link>
               <Link href="/#how-it-works">{_("How It Works")}</Link>
-              <Link href="/owner/register">{t("register_cta")}</Link>
-              <Link href="/login">{t("signin")}</Link>
+              {!u && <Link href="/owner/register">{t("register_cta")}</Link>}
+              {!u && <Link href="/login">{t("signin")}</Link>}
             </div>
             <div className="fcol">
               <h4>{_("Legal")}</h4>
