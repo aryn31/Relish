@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Inter, Bricolage_Grotesque, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getUser } from "@/lib/auth";
@@ -11,7 +11,7 @@ import { signOut } from "./actions/auth";
 import { I18nProvider } from "@/components/I18n";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font", display: "swap" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display", display: "swap" });
+const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--display", display: "swap" });
 const deva = Noto_Sans_Devanagari({ subsets: ["devanagari", "latin"], variable: "--font-hi", display: "swap" });
 export const metadata: Metadata = { title: "Relish", description: "QR menus and dine-in ordering for restaurants." };
 export const dynamic = "force-dynamic";
@@ -36,7 +36,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
             {home && <Link href={home}><Icon name="dash" size={16} />{_("Dashboard")}</Link>}
             <LangSwitch lang={lang} />
             {u ? <form action={signOut}><button className="userpill" title={t("signout")}><i>{u.name.trim()[0]?.toUpperCase()}</i><span>{u.name.split(" ")[0]} · {t("signout")}</span></button></form>
-              : <Link href="/login">{t("signin")}</Link>}
+              : <Link href="/login" className="signpill">{t("signin")}</Link>}
             {!u && <Link className="btn hot" href="/owner/register">{t("register_cta")}</Link>}
           </nav>
         </div></header>

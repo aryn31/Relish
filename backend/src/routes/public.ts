@@ -19,8 +19,9 @@ router.get("/public/home", async (req, res) => {
   const rows = (await db.prepare(`SELECT r.*, (SELECT image FROM items WHERE restaurant_id=r.id AND deleted=0 AND image IS NOT NULL ORDER BY id LIMIT 1) cover FROM restaurants r WHERE ${where.join(" AND ")} ORDER BY r.name LIMIT ? OFFSET ?`).all(...args, PAGE + 1, (page - 1) * PAGE)) as (Restaurant & { cover: string | null })[];
   const types = ((await db.prepare("SELECT DISTINCT type FROM restaurants WHERE state='active' ORDER BY type").all()) as { type: string }[]).map((x) => x.type);
   const collage = ((await db.prepare("SELECT DISTINCT ON (i.restaurant_id) i.image FROM items i JOIN restaurants r ON r.id=i.restaurant_id WHERE r.state='active' AND i.image IS NOT NULL AND i.deleted=0 ORDER BY i.restaurant_id, i.id DESC LIMIT 3").all()) as { image: string }[]).map((x) => x.image);
+  const photos = (await db.prepare("SELECT i.name, i.image FROM items i JOIN restaurants r ON r.id=i.restaurant_id WHERE r.state='active' AND i.image IS NOT NULL AND i.deleted=0 ORDER BY i.id LIMIT 60").all()) as { name: string; image: string }[];
   const stats = (await db.prepare("SELECT (SELECT COUNT(*) FROM restaurants WHERE state='active') r, (SELECT COUNT(*) FROM items i JOIN restaurants r ON r.id=i.restaurant_id WHERE r.state='active' AND i.deleted=0) d, (SELECT COUNT(*) FROM orders) o").get()) as { r: number; d: number; o: number };
-  ok(res, { list: rows.map((r) => ({ ...publicRestaurant(r), cover: r.cover })), types, collage, stats, page, pageSize: PAGE });
+  ok(res, { photos, list: rows.map((r) => ({ ...publicRestaurant(r), cover: r.cover })), types, collage, stats, page, pageSize: PAGE });
 });
 
 /** Photo credits for demo images. */

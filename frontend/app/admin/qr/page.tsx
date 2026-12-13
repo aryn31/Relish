@@ -7,7 +7,7 @@ import { tr } from "@/lib/i18n";
 import { Download, Printer } from "lucide-react";
 export default async function Page() {
   const { _ } = await tr(); const { restaurant: r } = await load<{ restaurant: Restaurant }>("/api/admin/info", "/admin/qr");
-  const url = `${baseUrl()}/r/${r.slug}`; const img = await QRCode.toDataURL(url, { width: 480, margin: 2, color: { dark: "#0b3d2e" } });
+  const url = `${baseUrl()}/r/${r.slug}`; const img = await QRCode.toDataURL(url, { width: 480, margin: 2, color: { dark: "#7a1913" } });
   return (
     <div><PageHead title="Menu QR code" sub="Put it on tables, the counter or the door. It always opens your live menu." />
       <div className="card qrcard" style={{ maxWidth: 720 }}>

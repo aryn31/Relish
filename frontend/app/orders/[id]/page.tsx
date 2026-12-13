@@ -70,7 +70,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </>}
           </div>}
           {payable && o.rstate !== "active" && <div className="msg">{t("unavailable_page")} {_("You cannot pay through the app right now.")}</div>}
-          {o.payment_status === "paid" && <div className="card" style={{ textAlign: "center" }}><Check size={28} color="#15803d" /><h3 style={{ margin: "6px 0 0" }}>{_("Payment received")}</h3></div>}
+          {o.payment_status === "paid" && <div className="card" style={{ textAlign: "center" }}><Check size={28} color="#1b7a47" /><h3 style={{ margin: "6px 0 0" }}>{_("Payment received")}</h3></div>}
         </div>
       </div>
     </main>
