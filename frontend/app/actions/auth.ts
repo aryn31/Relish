@@ -6,7 +6,7 @@ import { go } from "@/lib/flash";
 
 type Session = { token: string; maxAge: number; role: string };
 const safeNext = (n: string | null | undefined) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/");
-const landing = (role: string, next: string) => next !== "/" ? next : role === "super_admin" ? "/super" : role === "restaurant_admin" ? "/admin" : "/";
+const landing = (role: string, next: string) => next !== "/" ? next : role === "super_admin" ? "/super" : role === "restaurant_admin" ? "/admin" : "/orders";
 const ERR = "Something went wrong. Please try again.";
 
 export async function signOut() { await api.post("/api/auth/logout"); await clearSession(); go("/"); }
@@ -25,7 +25,7 @@ export async function registerCustomer(fd: FormData) {
   const r = await api.post<Session>("/api/auth/register", { email: String(fd.get("email") || ""), name: String(fd.get("name") || ""), password: String(fd.get("password") || "") });
   if (!r.ok) go(back, r.data.error ?? ERR, true);
   await setSession(r.data.token, r.data.maxAge);
-  go(next);
+  go(next === "/" ? "/orders" : next);
 }
 
 export async function forgot(fd: FormData) {

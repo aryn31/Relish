@@ -7,15 +7,21 @@ import { updateProfile, deleteMyAccount } from "../actions/auth";
 import PageHead from "@/components/PageHead";
 import Flash from "@/components/Flash";
 import AutoRefresh from "@/components/AutoRefresh";
+import { lastRestaurant } from "@/lib/last";
+import Icon from "@/components/Icon";
 import Confirm from "@/components/Confirm";
 
 type Order = { id: number; public_id: string; number: number; status: "pending" | "completed" | "cancelled"; payment_status: "pending" | "paid"; table_name: string; total_paise: number; created_at: string; rname: string; cover: string | null };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
   const sp = await searchParams; const u = await requireUser("/orders"); const { t, _, fd } = await tr();
-  const { orders } = await load<{ orders: Order[] }>("/api/orders", "/orders");
+  const { orders } = await load<{ orders: Order[] }>("/api/orders", "/orders"); const last = await lastRestaurant();
+  const active = orders.filter((o) => o.status === "pending");
   return (
-    <main style={{ maxWidth: 820 }}><PageHead title={t("my_orders")} sub={_("Track your orders and payments.")} /><Flash sp={sp} /><AutoRefresh seconds={25} />
+    <main style={{ maxWidth: 820 }}><PageHead title={_("Welcome back, {name}", { name: u.name.split(" ")[0] })} sub={t("my_orders") + " — " + _("Track your orders and payments.")}>
+        {last && <Link className="btn hot" href={`/r/${last.slug}`}><Icon name="utensils" size={16} />{_("Back to {name}", { name: last.name })}</Link>}</PageHead>
+      {active.length > 0 && <Link className="msg orderlive" href={`/orders/${active[0].public_id}`}><b><i /> {_("{n} order in progress", { n: active.length })}</b><span>{active[0].rname} · #{active[0].number} → {_("Track order")}</span></Link>}
+      <Flash sp={sp} /><AutoRefresh seconds={25} />
       {orders.length === 0 && <p className="muted">{_("No orders yet.")} {_("Scan the QR code at your table to order.")}</p>}
       <div className="stack">{orders.map((o) => (
         <Link key={o.id} href={`/orders/${o.public_id}`} className="card ordcard">

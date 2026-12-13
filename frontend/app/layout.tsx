@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getUser } from "@/lib/auth";
+import { lastRestaurant } from "@/lib/last";
 import { tr } from "@/lib/i18n";
 import Logo from "@/components/Logo";
 import Icon from "@/components/Icon";
@@ -24,7 +25,7 @@ function InstagramGlyph() {
 }
 
 export default async function Root({ children }: { children: React.ReactNode }) {
-  const u = await getUser(); const { t, _, lang } = await tr();
+  const u = await getUser(); const { t, _, lang } = await tr(); const last = u?.role === "customer" ? await lastRestaurant() : null;
   const home = u?.role === "super_admin" ? "/super" : u?.role === "restaurant_admin" ? "/admin" : null;
   return (
     <html lang={lang}><head><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
@@ -32,6 +33,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <header className="top"><div className="in">
           <Link href="/" className="logo"><Logo />{t("site")}</Link>
           <nav>
+            {last && <Link href={`/r/${last.slug}`} className="navrest" title={_("Back to {name}", { name: last.name })}><Icon name="utensils" size={16} /><span>{last.name}</span></Link>}
             {u?.role === "customer" && <Link href="/orders"><Icon name="receipt" size={16} />{t("my_orders")}</Link>}
             {home && <Link href={home}><Icon name="dash" size={16} />{_("Dashboard")}</Link>}
             <LangSwitch lang={lang} />

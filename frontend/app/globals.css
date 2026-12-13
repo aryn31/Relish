@@ -629,3 +629,9 @@ body:has(.lp-hero) header.top .in{animation:mvDown .8s cubic-bezier(.2,.8,.2,1) 
   .lp-chip{display:none}
   .lp-shop{bottom:4%}
 }
+
+/* signed-in customer extras */
+header.top .navrest span{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orderlive{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:var(--fg);background:#fff3f1;border-color:#f3c9c3}
+.orderlive b{display:inline-flex;align-items:center;gap:10px}.orderlive i{width:10px;height:10px;border-radius:50%;background:var(--coral);animation:lpPulse 1.8s infinite}
+.orderlive span{color:var(--coral);font-weight:700}

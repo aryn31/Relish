@@ -47,7 +47,9 @@ const tableId = async (rid, name) => (await q("SELECT id FROM tables_ WHERE rest
 
 console.log("\n== Customer ordering ==");
 const rohan = new Client(), meera = new Client();
-ok((await rohan.login("rohan@demo.com")).loc === "/", "customer can sign in");
+ok((await rohan.login("rohan@demo.com")).loc === "/orders", "customer can sign in and lands on their orders");
+ok((await rohan.req("/")).headers.get("location")?.endsWith("/orders"), "signed-in customer is sent from the owner landing page to their orders");
+ok((await rohan.page("/orders")).includes("Welcome back, Rohan"), "orders page greets the customer");
 ok((await new Client().login("rohan@demo.com", "wrong")).err, "wrong password rejected");
 const chai = await portion(green, "Masala Chai"), kebab = await portion(green, "Hara Bhara Kebab");
 const chk = await rohan.rpc("checkCart", [green, [{ portionId: chai.id, qty: 2 }]], "/r/the-green-fork/checkout");

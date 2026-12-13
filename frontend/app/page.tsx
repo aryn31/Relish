@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getConfig } from "@/lib/config";
 import { tr } from "@/lib/i18n";
 import { getUser } from "@/lib/auth";
@@ -20,7 +21,10 @@ const PIC = {
 } satisfies Record<string, Crop>;
 
 export default async function Home() {
-  const u = await getUser(); const { t, _ } = await tr(); const { feeEnabled } = await getConfig();
+  const u = await getUser();
+  // the landing page is the owner pitch; signed-in diners go to their orders
+  if (u?.role === "customer") redirect("/orders");
+  const { t, _ } = await tr(); const { feeEnabled } = await getConfig();
   const home = u?.role === "super_admin" ? "/super" : u?.role === "restaurant_admin" ? "/admin" : null;
   const regSteps = feeEnabled ? [t("o1"), t("o2"), t("o3"), t("o4"), t("o5"), t("o6")] : [t("o1"), _("We review your request and approve it"), t("o5"), t("o6")];
   const regTitles = feeEnabled ? [_("Create your account"), _("Preview your page"), _("Get reviewed"), _("Pay the setup fee"), _("Build your menu"), _("Go live")] : [_("Create your account"), _("Get approved"), _("Build your menu"), _("Go live")];
