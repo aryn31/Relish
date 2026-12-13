@@ -606,3 +606,26 @@ body:has(.lp-hero) header.top .in{animation:mvDown .8s cubic-bezier(.2,.8,.2,1) 
   .pz-orb.o1{animation:lpFloat 6s ease-in-out infinite,svPop linear both;animation-timeline:auto,view();animation-range:normal,entry 0% entry 70%}
   .pz-orb.o2{animation:lpFloat 6s ease-in-out -2.5s infinite,svPop linear both;animation-timeline:auto,view();animation-range:normal,entry 0% entry 70%}
 }
+
+/* ===== landing hero on phones ===== */
+@media(max-width:600px){
+  /* header: one compact row (logo left; language + sign in right); the hero has its own register button */
+  body:has(.lp-hero) header.top .in{padding:14px 4% 0;flex-wrap:nowrap;gap:10px;align-items:center}
+  body:has(.lp-hero) header.top .logo{font-size:1.15rem}
+  body:has(.lp-hero) header.top .logo svg{width:38px;height:38px;padding:5px}
+  body:has(.lp-hero) header.top nav{width:auto;margin-left:auto;flex-wrap:nowrap;justify-content:flex-end;gap:4px;padding:4px}
+  body:has(.lp-hero) header.top nav .btn,body:has(.lp-hero) header.top nav a:not(.signpill){display:none}
+  body:has(.lp-hero) header.top nav a.signpill{display:inline-flex;padding:9px 16px}
+  body:has(.lp-hero) header.top .userpill span{display:none}
+  .lp-hero{min-height:max(100svh,780px)}
+  .lp-title{margin-top:104px}
+  .lp-plate{width:68vw;bottom:19%}
+  .lp-contact{display:none}
+  .lp-shop{left:0;right:0;margin:0 auto;bottom:4%;padding:17px 26px;font-size:.92rem}
+}
+@media(min-width:601px) and (max-width:960px){
+  .lp-hero{min-height:max(100svh,880px)}
+  .lp-plate{width:58vw;bottom:16%}
+  .lp-chip{display:none}
+  .lp-shop{bottom:4%}
+}
