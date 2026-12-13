@@ -21,18 +21,33 @@ router.patch("/me/lang", async (req, res) => {
   ok(res);
 });
 
-/** Update profile (name). Body: { name } */
+/** A name can be changed once every NAME_COOLDOWN_DAYS so accounts (and the names on past orders) stay stable. */
+const NAME_COOLDOWN_DAYS = 30;
+
+/** Update profile (name). Body: { name }. Unchanged names are a no-op; otherwise the 30-day cooldown applies. */
 router.patch("/me", async (req, res) => {
   const u = await requireUser(req);
   const name = str(req.body?.name);
-  if (name) await db.prepare("UPDATE users SET name=? WHERE id=?").run(name, u.id);
-  ok(res, { message: "Saved." });
+  if (!name) fail("Please enter a name.");
+  if (name === u.name) return ok(res, { message: "Saved." });
+  const last = u.name_changed_at != null ? Number(u.name_changed_at) : 0, next = last + NAME_COOLDOWN_DAYS * 86400_000;
+  if (last && Date.now() < next) fail(`You can change your name once every ${NAME_COOLDOWN_DAYS} days. You can change it again on ${new Date(next).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.`, 429);
+  await db.prepare("UPDATE users SET name=?, name_changed_at=? WHERE id=?").run(name, Date.now(), u.id);
+  ok(res, { message: "Name updated." });
 });
 
-/** AUTH-09: customer deletes their account (anonymized; order records are kept). */
+/** AUTH-09: customer deletes their account (anonymized; order records are kept).
+ *  Safeguards: the password must be re-entered (Google-only accounts type DELETE instead), and there must be no order
+ *  in progress or unpaid. Body: { password } or { confirm: "DELETE" }. */
 router.delete("/me", async (req, res) => {
   const u = await currentUser(req);
   if (!u || u.role !== "customer") fail("Not allowed.", 403, "/");
+  if (!await rateOk(`delacct:${u!.id}`, 5, 600)) fail("Too many attempts. Please wait a few minutes.", 429);
+  const row = (await db.prepare("SELECT password_hash FROM users WHERE id=?").get(u!.id)) as { password_hash: string | null } | undefined;
+  if (row?.password_hash) { if (!(await bcrypt.compare(str(req.body?.password), row.password_hash))) fail("Incorrect password.", 403); }
+  else if (str(req.body?.confirm).toUpperCase() !== "DELETE") fail("Type DELETE to confirm.");
+  const open = (await db.prepare("SELECT COUNT(*)::int c FROM orders WHERE customer_id=? AND status!='cancelled' AND (status='pending' OR payment_status='pending')").get(u!.id)) as { c: number };
+  if (open.c > 0) fail("You have an order in progress or an unpaid bill. Finish or cancel it first, then you can delete your account.", 409);
   await db.prepare("UPDATE users SET name='Deleted customer', email=?, password_hash=NULL, google_id=NULL, disabled=1 WHERE id=?").run(`deleted-${u!.id}@invalid.local`, u!.id);
   await log(u!.id, "account_deleted");
   clearSession(res);

@@ -5,7 +5,7 @@ import { db } from "./db";
 import { fail } from "./http";
 
 const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || "dev-secret-change-me-dev-secret");
-export type User = { id: number; email: string; name: string; role: "customer" | "restaurant_admin" | "super_admin"; restaurant_id: number | null; email_verified: number; disabled: number; lang: string | null; session_version: number };
+export type User = { id: number; email: string; name: string; role: "customer" | "restaurant_admin" | "super_admin"; restaurant_id: number | null; email_verified: number; disabled: number; lang: string | null; session_version: number; name_changed_at?: number | null; has_password?: number };
 export const SESSION_MAX_AGE = 7 * 86400;
 
 /** Create a session token. Returned in the JSON body (for the frontend server) and also set as a cookie (for browser requests via the proxy). */
@@ -24,7 +24,7 @@ export async function currentUser(req: Request): Promise<User | null> {
   if (c) {
     try {
       const { payload } = await jwtVerify(c, secret());
-      const row = (await db.prepare("SELECT id,email,name,role,restaurant_id,email_verified,disabled,lang,session_version FROM users WHERE id=?").get(payload.uid)) as User | undefined;
+      const row = (await db.prepare("SELECT id,email,name,role,restaurant_id,email_verified,disabled,lang,session_version,name_changed_at,(password_hash IS NOT NULL)::int AS has_password FROM users WHERE id=?").get(payload.uid)) as User | undefined;
       if (row && !row.disabled && row.session_version === payload.v) u = row;
     } catch { /* invalid or expired */ }
   }
@@ -62,4 +62,4 @@ export async function useToken(token: string, kind: string): Promise<number | nu
 export const emailVerificationEnabled = () => process.env.EMAIL_VERIFICATION_ENABLED === "true";
 export const strongPassword = (p: string) => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
 /** Public view of a user (no internal fields). */
-export const publicUser = (u: User | null) => u && { id: u.id, email: u.email, name: u.name, role: u.role, restaurant_id: u.restaurant_id, email_verified: u.email_verified, lang: u.lang };
+export const publicUser = (u: User | null) => u && { id: u.id, email: u.email, name: u.name, role: u.role, restaurant_id: u.restaurant_id, email_verified: u.email_verified, lang: u.lang, name_changed_at: u.name_changed_at != null ? Number(u.name_changed_at) : null, has_password: !!u.has_password };

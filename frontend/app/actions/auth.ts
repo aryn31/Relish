@@ -45,8 +45,8 @@ export async function updateProfile(fd: FormData) {
   done(r, String(fd.get("back") || "/"));
 }
 
-export async function deleteMyAccount() {
-  const r = await api.del("/api/me");
-  if (!r.ok) go("/");
+export async function deleteMyAccount(fd: FormData) {
+  const r = await api.del("/api/me", { password: String(fd.get("password") || ""), confirm: String(fd.get("confirm") || "") });
+  if (!r.ok) done(r, "/orders");
   await clearSession(); go("/", r.data.message);
 }

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { api } from "./api";
 
-export type User = { id: number; email: string; name: string; role: "customer" | "restaurant_admin" | "super_admin"; restaurant_id: number | null; email_verified: number; lang: string | null };
+export type User = { id: number; email: string; name: string; role: "customer" | "restaurant_admin" | "super_admin"; restaurant_id: number | null; email_verified: number; lang: string | null; name_changed_at?: number | null; has_password?: boolean };
 
 /** The signed-in user (asked from the backend once per request), or null. */
 export const getUser = cache(async (): Promise<User | null> => {

@@ -10,13 +10,18 @@ import AutoRefresh from "@/components/AutoRefresh";
 import { lastRestaurant } from "@/lib/last";
 import Icon from "@/components/Icon";
 import Confirm from "@/components/Confirm";
+import ChangeName from "@/components/ChangeName";
+import DeleteAccount from "@/components/DeleteAccount";
 
 type Order = { id: number; public_id: string; number: number; status: "pending" | "completed" | "cancelled"; payment_status: "pending" | "paid"; table_name: string; total_paise: number; created_at: string; rname: string; cover: string | null };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
-  const sp = await searchParams; const u = await requireUser("/orders"); const { t, _, fd } = await tr();
+  const sp = await searchParams; const u = await requireUser("/orders"); const { t, _, fd, lang } = await tr();
   const { orders } = await load<{ orders: Order[] }>("/api/orders", "/orders"); const last = await lastRestaurant();
   const active = orders.filter((o) => o.status === "pending");
+  const blocked = orders.some((o) => o.status !== "cancelled" && (o.status === "pending" || o.payment_status === "pending"));
+  const nameNext = u.name_changed_at ? u.name_changed_at + 30 * 86400_000 : 0;
+  const nameLock = nameNext > Date.now() ? _("You can change your name again on {date}.", { date: new Date(nameNext).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" }) }) : null;
   return (
     <main style={{ maxWidth: 820 }}><PageHead title={_("Welcome back, {name}", { name: u.name.split(" ")[0] })} sub={t("my_orders") + " — " + _("Track your orders and payments.")}>
         {last && <Link className="btn hot" href={`/r/${last.slug}`}><Icon name="utensils" size={16} />{_("Back to {name}", { name: last.name })}</Link>}</PageHead>
@@ -31,8 +36,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
             <div className="muted" style={{ fontSize: ".88rem" }}>{t("table")} {o.table_name} · {fd(o.created_at)}</div></div>
           <div className="tot">{inr(o.total_paise)}</div></Link>))}</div>
       {u.role === "customer" && <><h2 style={{ fontSize: "1.2rem" }}>{_("Account")}</h2>
-        <form action={updateProfile} className="row"><input type="hidden" name="back" value="/orders" /><input className="grow" name="name" defaultValue={u.name} aria-label={t("name")} /><button className="alt">{t("save")}</button></form>
-        <form action={deleteMyAccount} style={{ marginTop: 12 }}><Confirm className="link" message={_("Delete your account? Your name is removed from past orders; the restaurants keep the order records.")}>{_("Delete my account")}</Confirm></form></>}
+        <ChangeName name={u.name} action={updateProfile} locked={nameLock}
+          labels={{ label: _("Name"), change: _("Change name"), save: t("save"), cancel: t("cancel"), confirm: _("Change your name to {name}? You can only change it once every 30 days."), warn: _("Heads up: you can only change your name once every 30 days. After you save, it will be locked until then.") }} />
+        <div style={{ marginTop: 14 }}><DeleteAccount hasPassword={!!u.has_password} blocked={blocked} action={deleteMyAccount}
+          labels={{ open: _("Delete my account"), title: _("Delete your account permanently?"),
+            points: [_("This cannot be undone and you will be signed out everywhere."), _("Your name is removed from past orders; the restaurants keep the order records."), _("You can sign up again later with the same email as a new account.")],
+            password: _("Enter your password to confirm"), typeDelete: _("Type DELETE to confirm"), submit: _("Delete permanently"), cancel: t("cancel"),
+            confirm: _("Last check: permanently delete your account?"), blocked: _("You have an order in progress or an unpaid bill. Finish or cancel it before you can delete your account.") }} /></div></>}
     </main>
   );
 }

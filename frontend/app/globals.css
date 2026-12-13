@@ -635,3 +635,15 @@ header.top .navrest span{max-width:130px;overflow:hidden;text-overflow:ellipsis;
 .orderlive{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:var(--fg);background:#fff3f1;border-color:#f3c9c3}
 .orderlive b{display:inline-flex;align-items:center;gap:10px}.orderlive i{width:10px;height:10px;border-radius:50%;background:var(--coral);animation:lpPulse 1.8s infinite}
 .orderlive span{color:var(--coral);font-weight:700}
+
+/* account name */
+.namebox{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.nameshow{display:flex;flex-direction:column;gap:2px}.nameshow strong{font-size:1.1rem}
+.nameform{flex:1 1 320px;flex-wrap:nowrap}.namelock{font-size:.88rem;max-width:300px;text-align:right}
+.nameform{display:flex;flex-direction:column;gap:12px;flex:1 1 380px}
+.nameform .row{flex-wrap:nowrap}
+.namewarn{margin:0;padding:12px 14px;border-radius:var(--r-sm);background:#fff6e0;border:1px solid #f0d58a;color:#7a5a00;font-size:.9rem;font-weight:600;line-height:1.4}
+/* delete account */
+.delbox{display:flex;flex-direction:column;gap:12px;padding:18px 20px;border:1px solid #f0b9b3;border-radius:var(--r-md);background:#fff3f1;max-width:520px}
+.delbox ul{margin:0;padding-left:20px;color:#7a2a24;font-size:.9rem;line-height:1.5}
+.delnote{font-size:.9rem;max-width:520px}

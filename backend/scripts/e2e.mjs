@@ -182,5 +182,30 @@ ok((await new Client().req("/api/qr/the-green-fork")).status === 403, "menu QR d
 ok((await owner.req("/api/qr/the-green-fork")).status === 200, "admin downloads own QR");
 ok((await other.req("/api/qr/the-green-fork")).status === 403, "other restaurant's admin cannot download my QR");
 ok((await new Client().page("/login")).includes("Sign in"), "login page renders");
+console.log("\n== Account name ==");
+const nm = (await q("SELECT name FROM users WHERE email='meera@demo.com'"))[0].name;
+ok(!(await meera.form("updateProfile", { name: "Meera Renamed", back: "/orders" }, {}, "/orders")).err, "customer can change their name");
+ok((await meera.form("updateProfile", { name: "Meera Again", back: "/orders" }, {}, "/orders")).err, "a second name change within 30 days is rejected");
+ok((await q("SELECT name FROM users WHERE email='meera@demo.com'"))[0].name === "Meera Renamed", "rejected change leaves the name as it was");
+ok((await meera.page("/orders")).includes("You can change your name again on"), "orders page shows when the name can be changed again");
+await q("UPDATE users SET name=$1, name_changed_at=NULL WHERE email='meera@demo.com'", [nm]);
+
+console.log("\n== Account deletion ==");
+const dc = new Client(), dmail = `del${Date.now()}@test.dev`;
+await dc.form("registerCustomer", { name: "Del Test", email: dmail, password: "Passw0rd1", next: "/" }, {}, "/register");
+const duid = (await q("SELECT id FROM users WHERE email=$1", [dmail]))[0].id;
+const dstate = async () => (await q("SELECT disabled, name FROM users WHERE id=$1", [duid]))[0];
+ok((await dc.page("/orders")).includes("Delete my account"), "delete option is offered");
+ok((await dc.form("deleteMyAccount", { password: "" }, {}, "/orders")).err, "deleting needs the password");
+ok((await dc.form("deleteMyAccount", { password: "WrongPass1" }, {}, "/orders")).err, "a wrong password is rejected");
+ok((await dstate()).disabled === 0, "account untouched after rejected attempts");
+await q("INSERT INTO orders(restaurant_id,customer_id,number,table_id,table_name,payment_method,total_paise,idem_key,public_id) VALUES($1,$2,99001,$3,'1','cash',1000,$4,$5)", [green, duid, await tableId(green, "1"), uuid(), uuid()]);
+ok((await dc.form("deleteMyAccount", { password: "Passw0rd1" }, {}, "/orders")).err && (await dstate()).disabled === 0, "an open order blocks deletion even with the right password");
+ok((await dc.page("/orders")).includes("You have an order in progress or an unpaid bill"), "orders page explains why deletion is blocked");
+await q("UPDATE orders SET status='cancelled' WHERE customer_id=$1", [duid]);
+const gone = await dc.form("deleteMyAccount", { password: "Passw0rd1" }, {}, "/orders");
+ok(!gone.err && (await dstate()).disabled === 1 && (await dstate()).name === "Deleted customer", "with nothing open and the right password the account is deleted");
+ok((await new Client().login(dmail, "Passw0rd1")).err, "a deleted account cannot sign in");
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await db.end(); process.exit(fail ? 1 : 0);
